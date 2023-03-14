@@ -5,13 +5,17 @@ pragma solidity ^0.8.10;
 /// @author Worldcoin
 /// @notice The interface to the proof verification for WorldID.
 interface IWorldID {
-    /// @notice Reverts if the zero-knowledge proof is invalid.
+    /// @notice Verifies a WorldID zero knowledge proof.
+    /// @dev Note that a double-signaling check is not included here, and should be carried by the
+    ///      caller.
+    ///
     /// @param root The of the Merkle tree
     /// @param signalHash A keccak256 hash of the Semaphore signal
     /// @param nullifierHash The nullifier hash
     /// @param externalNullifierHash A keccak256 hash of the external nullifier
     /// @param proof The zero-knowledge proof
-    /// @dev  Note that a double-signaling check is not included here, and should be carried by the caller.
+    ///
+    /// @custom:reverts string If the `proof` is invalid.
     function verifyProof(
         uint256 root,
         uint256 signalHash,
